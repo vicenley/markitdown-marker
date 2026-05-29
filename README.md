@@ -4,21 +4,50 @@ Marker-backed PDF converter for MarkItDown. This plugin replaces MarkItDown's bu
 
 ## Installation
 
-Install the plugin from GitHub:
+Install into the same Python environment that runs `markitdown` or your `mid`
+alias.
+
+If you use `pip` directly:
 
 ```bash
 pip install git+https://github.com/vicenley/markitdown-marker.git
 ```
 
-For the existing local `mid` environment:
+If you use a virtual environment:
+
+```bash
+source .venv/bin/activate
+pip install git+https://github.com/vicenley/markitdown-marker.git
+```
+
+If `mid` is an alias or wrapper and you are not sure which Python environment it
+uses, inspect it first:
+
+```bash
+which mid
+head -n 1 "$(which mid)"
+```
+
+Then install with that Python executable. For example, on the original
+development machine:
 
 ```bash
 /Users/vlk/.local/venvs/markitdown/bin/python -m pip install git+https://github.com/vicenley/markitdown-marker.git
 ```
 
+Verify that MarkItDown sees the plugin:
+
+```bash
+mid --list-plugins
+```
+
+You should see a plugin named `marker`.
+
 For local development:
 
 ```bash
+git clone https://github.com/vicenley/markitdown-marker.git
+cd markitdown-marker
 pip install -e .
 ```
 
@@ -28,6 +57,30 @@ Enable MarkItDown plugins:
 
 ```bash
 mid --use-plugins paper.pdf -o paper.md
+```
+
+The first run can take a while because Marker downloads local model weights and
+initializes them. Later runs should skip the model download.
+
+### Example
+
+Download a scientific paper PDF and convert it to Markdown:
+
+```bash
+curl -L https://quantum-journal.org/papers/q-2023-03-20-955/pdf/ -o q-2023-03-20-955.pdf
+mid --use-plugins q-2023-03-20-955.pdf -o q-2023-03-20-955.md
+```
+
+Check for extracted display equations:
+
+```bash
+grep -n '\$\$' q-2023-03-20-955.md | head
+```
+
+The output Markdown should contain LaTeX-style equations such as:
+
+```tex
+$$\frac{\mathrm{d}}{\mathrm{d}t} |\psi(t)\rangle = A(t) |\psi(t)\rangle, \quad |\psi(0)\rangle = |\psi_0\rangle, \tag{1}$$
 ```
 
 Python:
