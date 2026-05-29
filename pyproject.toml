@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "markitdown-marker"
+dynamic = ["version"]
+description = "Marker-backed PDF converter plugin for MarkItDown"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["markitdown", "marker", "pdf", "markdown", "ocr", "math", "equations"]
+authors = [
+  { name = "Contributors", email = "noreply@github.com" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "markitdown>=0.1.0",
+  "marker-pdf",
+]
+
+[project.urls]
+Documentation = "https://github.com/vicenley/markitdown-marker#readme"
+Issues = "https://github.com/vicenley/markitdown-marker/issues"
+Source = "https://github.com/vicenley/markitdown-marker"
+
+[tool.hatch.version]
+path = "src/markitdown_marker/__about__.py"
+
+[project.entry-points."markitdown.plugin"]
+marker = "markitdown_marker"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/markitdown_marker", "tests", "README.md", "LICENSE"]
